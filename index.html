@@ -19,7 +19,7 @@
     .click-area { width:100%; max-width:420px; aspect-ratio:1; margin:0 auto; display:grid; place-items:center; border-radius:50%; border:6px solid rgba(255,255,255,0.12); background:linear-gradient(180deg,#23294b 0%,#171b2e 100%); box-shadow:inset 0 0 45px rgba(255,255,255,0.04), 0 24px 60px rgba(0,0,0,0.35); cursor:pointer; transition:transform .2s ease, box-shadow .2s ease; position:relative; overflow:hidden; }
     .click-area:active { transform:scale(.98); box-shadow:inset 0 0 35px rgba(255,255,255,0.08), 0 20px 40px rgba(0,0,0,0.35); }
     .click-area:hover .click-image { box-shadow:0 0 50px rgba(243,192,43,0.35), 0 0 0 14px rgba(250,188,0,0.12); }
-    .click-image { width:230px; height:230px; border-radius:50%; display:grid; place-items:center; overflow:hidden; transition:all .25s ease; position:relative; box-shadow:0 0 0 14px rgba(250,188,0,0.12); background:rgba(255,255,255,0.08); }
+    .click-image { width:230px; height:230px; border-radius:50%; display:grid; place-items:center; overflow:hidden; transition:all .25s ease; position:relative; box-shadow:0 0 0 14px rgba(250,188,0,0.12); background:rgba(255,255,255,0.08); font-size:5rem; line-height:1; }
     .click-image img { width:100%; height:100%; object-fit:cover; display:block; }
     .click-image.skin-king { box-shadow:0 0 0 14px rgba(215,179,47,0.18); }
     .click-image.skin-allstar { box-shadow:0 0 0 14px rgba(25,99,255,0.18); }
@@ -37,7 +37,10 @@
     .click-image.skin-legend { box-shadow:0 0 0 14px rgba(255,255,255,0.28); }
     .click-image::after { content:'LEBRON'; position:absolute; bottom:18px; left:50%; transform:translateX(-50%); font-size:.9rem; letter-spacing:.22em; color:rgba(255,255,255,.95); text-shadow:0 2px 6px rgba(0,0,0,.35); }
     .click-label { position:absolute; top:18px; left:50%; transform:translateX(-50%); font-size:1rem; color:#dbdeff; letter-spacing:.15em; text-transform:uppercase; opacity:.95; }
-    .store-list { display:grid; gap:14px; }
+    .store-list { display:grid; gap:14px; max-height:520px; overflow-y:auto; padding-right:4px; }
+    .store-list::-webkit-scrollbar { width:10px; }
+    .store-list::-webkit-scrollbar-thumb { background:rgba(243,192,43,0.35); border-radius:10px; }
+    .store-list::-webkit-scrollbar-track { background:rgba(255,255,255,0.04); }
     .store-item { display:grid; grid-template-columns:1fr auto; gap:14px; padding:16px; border-radius:18px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); }
     .store-item-title { margin:0; font-size:1rem; }
     .store-item-desc { margin:0; color:#b8bfd6; font-size:.92rem; line-height:1.4; }
@@ -57,8 +60,8 @@
 <body>
   <div class="code-panel" id="codePanel">
     <h3>Enter Code</h3>
-    <p>Only codes accepted here: <strong>LB26</strong> and <strong>MRPENGISTHEGOAT</strong>.</p>
-    <input type="text" id="codeInput" placeholder="ENTER CODE" autocomplete="off" />
+    <p>Enter a secret promo code here to unlock hidden skins.</p>
+    <input type="text" id="codeInput" placeholder="ENTER SECRET CODE" autocomplete="off" />
     <button class="button" id="codeButton" type="button">Redeem</button>
     <div class="code-message" id="codeMessage"></div>
   </div>
